@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeguardian-core"
+version = "1.0.0"
+description = "Core engine for CodeGuardian - AI-powered code quality analysis"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "lanekingkong"}
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+dependencies = [
+    "tree-sitter>=0.21.0",
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "typer>=0.9.0",
+    "httpx>=0.25.0",
+    "pyyaml>=6.0",
+    "orjson>=3.9.0",
+    "networkx>=3.2",
+    "colorama>=0.4.6",
+]
+
+[project.optional-dependencies]
+llm = [
+    "openai>=1.0.0",
+    "anthropic>=0.25.0",
+    "tiktoken>=0.5.0",
+]
+all = [
+    "codeguardian-core[llm]",
+]
+
+[project.scripts]
+cg-core = "codeguardian.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["codeguardian*"]

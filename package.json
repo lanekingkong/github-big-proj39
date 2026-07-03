@@ -1,0 +1,65 @@
+{
+  "name": "codeguardian",
+  "version": "1.0.0",
+  "description": "All-in-one AI-powered code quality guardian & skills orchestration platform",
+  "main": "dist/index.js",
+  "bin": {
+    "cg": "./dist/cli.js",
+    "codeguardian": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-rust.js",
+    "dev": "ts-node src/cli.ts",
+    "test": "jest --config jest.config.ts",
+    "test:e2e": "jest --config jest.e2e.config.ts",
+    "lint": "eslint src/ --ext .ts",
+    "format": "prettier --write 'src/**/*.ts'",
+    "prepack": "npm run build",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "keywords": [
+    "code-quality",
+    "ai-code-review",
+    "static-analysis",
+    "linter",
+    "code-guardian",
+    "agent-skills",
+    "ai-anti-patterns",
+    "code-review",
+    "security-scanner",
+    "ci-cd",
+    "devops"
+  ],
+  "author": "lanekingkong",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lanekingkong/codeguardian.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.0",
+    "table": "^6.8.0",
+    "simple-git": "^3.22.0",
+    "glob": "^10.3.0",
+    "yaml": "^2.4.0",
+    "semver": "^7.6.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/jest": "^29.5.0",
+    "typescript": "^5.4.0",
+    "ts-node": "^10.9.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "prettier": "^3.2.0"
+  }
+}

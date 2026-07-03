@@ -1,0 +1,141 @@
+---
+project: CodeGuardian
+configVersion: "1.0"
+
+# Analysis configuration
+analysis:
+  # Languages to analyze (leave empty for auto-detect)
+  languages: []
+
+  # Directories to exclude from analysis
+  exclude:
+    - node_modules
+    - __pycache__
+    - .git
+    - venv
+    - .venv
+    - dist
+    - build
+    - target
+    - .next
+    - .nuxt
+    - coverage
+    - .nyc_output
+    - site-packages
+
+  # File extensions to include
+  extensions:
+    - .py
+    - .ts
+    - .tsx
+    - .js
+    - .jsx
+    - .go
+    - .rs
+    - .java
+    - .rb
+    - .php
+    - .c
+    - .cpp
+    - .cs
+
+  # Maximum file size to scan (KB)
+  max_file_size_kb: 500
+
+  # Pattern matching sensitivity (0.0-1.0)
+  sensitivity: 0.8
+
+# Rule engine configuration
+rules:
+  anti_patterns:
+    enabled: true
+    severity: low
+    rules:
+      - AI001  # Narrative comments
+      - AI002  # Swallowed exceptions
+      - AI003  # Unsafe type casts
+      - AI004  # Duplicate helpers
+      - AI005  # TODO stubs
+      - AI006  # Verbose names
+      - AI007  # Redundant boilerplate
+      - AI008  # Copy-paste indicators
+
+  security:
+    enabled: true
+    severity: critical
+    entropy_threshold: 4.0
+    rules:
+      - SEC001  # Hardcoded secrets
+      - SEC002  # SQL injection
+      - SEC003  # XSS
+      - SEC004  # Command injection
+      - SEC005  # Dynamic code execution
+      - SEC-ENTROPY  # Entropy-based secret detection
+
+  performance:
+    enabled: true
+    severity: high
+    rules:
+      - PERF001  # N+1 queries
+      - PERF002  # Repeated allocations
+      - PERF003  # Blocking in async
+      - PERF004  # Inefficient collections
+
+  style:
+    enabled: false
+    severity: low
+    rules: []
+
+# Quality gate configuration
+gates:
+  pre_commit:
+    min_score: 80
+    block_on: [critical, high]
+  pr_merge:
+    min_score: 85
+    block_on: [critical]
+  release:
+    min_score: 90
+    block_on: [critical]
+
+# AI review configuration (optional)
+ai_review:
+  enabled: false
+  provider: anthropic  # anthropic, openai
+  model: claude-sonnet-4-20250514
+  max_tokens: 4096
+  temperature: 0.1
+  review_depth: standard  # quick, standard, deep
+  focus_areas:
+    - security_vulnerabilities
+    - logic_errors
+    - architecture_review
+
+# Output configuration
+output:
+  format: text  # text, json, sarif
+  color: true
+  show_suggestions: true
+  max_issues_per_file: 20
+  group_by: severity  # severity, category, file
+
+# CI/CD integration
+ci:
+  github_actions:
+    upload_sarif: true
+  gitlab_ci:
+    artifact_name: codeguardian-report
+  jenkins:
+    report_path: reports/codeguardian.json
+
+# Parallel execution
+parallel:
+  enabled: true
+  max_workers: 0  # 0 = auto-detect CPU count
+  chunk_size: 100  # Files per worker batch
+
+# Plugin system
+plugins:
+  enabled: true
+  directory: .cg/plugins
+  auto_load: true
